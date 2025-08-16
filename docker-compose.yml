@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  smart-tts-assistant:
+    build: .
+    container_name: smart-tts-assistant
+    ports:
+      - "5000:5000"
+    volumes:
+      # Mount current directory for file access
+      - .:/app:rw
+    environment:
+      - FLASK_ENV=production
+    restart: unless-stopped
